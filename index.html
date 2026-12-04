@@ -85,7 +85,7 @@ h2{font-size:clamp(28px,5vw,42px);margin-bottom:12px}h2 em{color:var(--saf)}
 .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
 .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-@media(max-width:1000px){
+@media(max-width:1180px){
 .burger{display:block}
 .tn{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:linear-gradient(90deg,var(--mar),#a5240f);padding:8px 20px 18px;border-top:1px solid rgba(255,255,255,.18);box-shadow:0 18px 30px rgba(0,0,0,.28)}
 .tn.open{display:flex}
@@ -124,7 +124,7 @@ footer .fb{font:800 22px 'Playfair Display',serif;color:#fff}.fine{margin-top:34
 </head>
 <body id="top">
 
-<div class="top"><a class="brand" href="#top"><b><img alt="" src="images/jsm-logo-small.png">JAYATU SANSKRITAM MOVEMENT</b></a><button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="tn"><span></span><span></span><span></span></button><nav class="tn" id="tn" aria-label="Main"><a href="#vision">Vision</a><a href="#priorities">Priorities</a><a href="#ideals">Inspirations</a><a href="#leadership">Leadership</a><a href="#path">Roadmap</a><a href="constitution.html">Constitution</a><a class="btn" href="#join">Join</a></nav></div>
+<div class="top"><a class="brand" href="#top"><b><img alt="" src="images/jsm-logo-small.png">JAYATU SANSKRITAM MOVEMENT</b></a><button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="tn"><span></span><span></span><span></span></button><nav class="tn" id="tn" aria-label="Main"><a href="#vision">Vision</a><a href="#priorities">Priorities</a><a href="#ideals">Inspirations</a><a href="#leadership">Leadership</a><a href="#path">Roadmap</a><a href="nationalism.html">On Nationalism</a><a href="constitution.html">Constitution</a><a class="btn" href="#join">Join</a></nav></div>
 
 <header class="hero">
 <div class="wrap">
@@ -240,7 +240,7 @@ footer .fb{font:800 22px 'Playfair Display',serif;color:#fff}.fine{margin-top:34
 <footer id="nav"><div class="wrap">
 <div class="fg">
 <div><div class="fb"><img class="fl" alt="" src="images/jsm-logo-small.png"><br>Jayatu Sanskritam<br>Movement</div><p style="opacity:.8;font-size:14px;margin-top:10px">Culture • Nation • Development<br><i>Give JSM a Chance, for a Better India!</i></p></div>
-<div><h4>Explore</h4><a href="#top">Home</a><a href="#vision">Our Vision</a><a href="#priorities">Priorities</a><a href="#ideals">Inspirations</a><a href="#leadership">Leadership</a><a href="constitution.html">Constitution</a></div>
+<div><h4>Explore</h4><a href="#top">Home</a><a href="#vision">Our Vision</a><a href="#priorities">Priorities</a><a href="#ideals">Inspirations</a><a href="#leadership">Leadership</a><a href="nationalism.html">On Nationalism</a><a href="constitution.html">Constitution</a></div>
 <div><h4>Involve</h4><a href="#path">Roadmap</a><a href="#join">Join Now</a><a href="#faq">FAQ</a></div>
 <div><h4>Follow</h4><a href="https://www.instagram.com/jayatusanskritammovement/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61596460326607" target="_blank" rel="noopener">Facebook</a><a href="https://x.com/JSM4bharat" target="_blank" rel="noopener">X (Twitter)</a></div>
 </div>
@@ -281,7 +281,7 @@ function set(o){tn.classList.toggle("open",o);bg.setAttribute("aria-expanded",o?
 bg.onclick=function(){set(!tn.classList.contains("open"))};
 Array.prototype.forEach.call(tn.querySelectorAll("a"),function(a){a.addEventListener("click",function(){set(false)})});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)});
-window.addEventListener("resize",function(){if(window.innerWidth>1000)set(false)});
+window.addEventListener("resize",function(){if(window.innerWidth>1180)set(false)});
 var links=Array.prototype.slice.call(tn.querySelectorAll("a[href^='#']:not(.btn)")),secs=links.map(function(a){return document.getElementById(a.getAttribute("href").slice(1))}).filter(Boolean);
 function spy(){var cur=null;secs.forEach(function(x){if(x.getBoundingClientRect().top<=120)cur=x.id});links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+cur)})}
 window.addEventListener("scroll",spy,{passive:true});spy()})();
