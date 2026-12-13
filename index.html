@@ -124,6 +124,17 @@ footer .fb{font:800 22px 'Playfair Display',serif;color:#fff}.fine{margin-top:34
 @media(max-width:820px){.hero .wrap,.joinbox{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.stats,.steps{grid-template-columns:1fr 1fr}.fg{grid-template-columns:1fr 1fr}section{padding:54px 0}}
 .hero .btn{margin:0 8px 10px 0}
 @media(max-width:520px){.grid,#ppl,.steps{grid-template-columns:1fr}.stat{padding:16px 10px}.stat b{font-size:32px}.top b{font-size:12px;white-space:nowrap}.top b img{width:26px;height:26px}.hero .btn{display:block;text-align:center;margin:0 0 10px}}
+.seats{display:grid;grid-template-columns:1fr auto;gap:10px 28px;align-items:center;max-width:760px;margin:24px auto 0;padding:26px 30px;background:var(--card);border:1px solid var(--line);border-radius:16px;font-size:22px}
+.seats strong{color:var(--ink)}
+.seats span:first-child{grid-row:span 2;font-weight:700;color:var(--saf)}
+.seats .bar{height:22px;width:220px;border:1px solid var(--mute);overflow:hidden}
+.seats .bar i{display:block;height:100%;background:var(--saf)}
+@media (max-width:600px){.seats{grid-template-columns:1fr;font-size:19px;padding:20px}.seats span:first-child{grid-row:auto}.seats .bar{width:100%}}
+.seats span:first-child,.seats span:nth-child(2){color:#FFC000}
+.seats .bar{border-color:#FFC000}
+.seats .bar i{background:#FFC000}
+.seats{background:#4d0a16;border-color:#4d0a16}
+.seats strong{color:#fff}
 </style>
 </head>
 <body id="top">
@@ -135,7 +146,7 @@ footer .fb{font:800 22px 'Playfair Display',serif;color:#fff}.fine{margin-top:34
 <div>
 <span class="badge">★ A new cultural-nationalist movement from Bengal</span>
 <h1>Rooted in <em>Sanskriti.</em> Building a stronger Bharat.</h1>
-<p>Jayatu Sanskritam Movement stands for Indian culture, a confident nation and real development — starting in Kolkata and West Bengal.</p>
+<p>Jayatu Sanskritam Movement stands for Indian culture, a confident nation and real development — starting in Kolkata and Paschimbanga.</p>
 <p style="margin-top:22px"><a class="btn" href="#join">Become a Member</a> <a class="btn ghost" href="#vision">Read Our Vision</a></p>
 <div class="slog">CULTURE • NATION • DEVELOPMENT</div>
 </div>
@@ -149,9 +160,27 @@ footer .fb{font:800 22px 'Playfair Display',serif;color:#fff}.fine{margin-top:34
 <div class="wrap">
 <div class="stats">
 <div class="stat rv"><b data-n="3">0</b><span>Core pillars</span></div>
-<div class="stat rv"><b data-n="1">0</b><span>State to begin: West Bengal</span></div>
+<div class="stat rv"><b data-n="1">0</b><span>State to begin: Paschimbanga</span></div>
 <div class="stat rv"><b>₹<i data-n="0" style="font-style:normal">0</i></b><span>To join, at the start</span></div>
 <div class="stat rv"><b data-n="1">0</b><span>Nation, one purpose</span></div>
+</div>
+</div>
+
+<div class="wrap">
+<div class="seats">
+<span><strong>Seats in</strong> Paschimbanga Legislative Assembly</span>
+<span>209 / 294</span>
+<div class="bar" aria-hidden="true"><i style="width:71%"></i></div>
+</div>
+<div class="seats">
+<span><strong>Seats in</strong> Lok Sabha</span>
+<span>11 / 543</span>
+<div class="bar" aria-hidden="true"><i style="width:2%"></i></div>
+</div>
+<div class="seats">
+<span><strong>Seats in</strong> Rajya Sabha</span>
+<span>7 / 245</span>
+<div class="bar" aria-hidden="true"><i style="width:3%"></i></div>
 </div>
 </div>
 
@@ -214,7 +243,7 @@ footer .fb{font:800 22px 'Playfair Display',serif;color:#fff}.fine{margin-top:34
 <p class="sub">JSM is at an early stage and is not yet a registered party. We would rather build slowly and properly.</p>
 <div class="steps">
 <div class="step rv"><b>Core team</b><p>Gather a small group of genuine, active members in Kolkata. Other states can also participate.</p></div>
-<div class="step rv"><b>West Bengal first</b><p>Grow committees and local groundwork across the state.</p></div>
+<div class="step rv"><b>Paschimbanga first</b><p>Grow committees and local groundwork across the state.</p></div>
 <div class="step rv"><b>Registration</b><p>Complete constitution, records and ECI registration requirements.</p></div>
 <div class="step rv"><b>Contest &amp; serve</b><p>Contest elections when the movement is ready and viable.</p></div>
 </div>
@@ -225,6 +254,7 @@ footer .fb{font:800 22px 'Playfair Display',serif;color:#fff}.fine{margin-top:34
 <h2>Latest <em>announcements</em></h2>
 <p class="sub">Official announcements from JSM.</p>
 <div class="grid" id="newslist">
+<div class="card rv"><span class="nd">10 December 2026</span><h3>Assembly passes resolution to rename West Bengal as Paschimbanga</h3><p>The Legislative Assembly passed the resolution unanimously. The change takes legal effect only after Parliament passes a law.</p></div>
 <div class="card rv"><span class="nd">6 September 2026</span><h3>JSM formed as an organisation</h3></div>
 </div>
 </div></section>
@@ -239,7 +269,7 @@ footer .fb{font:800 22px 'Playfair Display',serif;color:#fff}.fine{margin-top:34
 <label for="n">Full name</label><input id="n" required>
 <label for="c">Phone or email</label><input id="c" required>
 <label for="s">State / UT</label>
-<select id="s"><option>West Bengal</option><option>Delhi</option><option>Odisha</option><option>Bihar</option><option>Assam</option><option>Other</option></select>
+<select id="s"><option>Paschimbanga</option><option>Delhi</option><option>Odisha</option><option>Bihar</option><option>Assam</option><option>Other</option></select>
 <label for="r">How would you like to help?</label>
 <select id="r"><option>Stay updated</option><option>Volunteer</option><option>Contribute content / design</option><option>Organise locally</option></select>
 <label for="m">Anything you’d like to add? (optional)</label><textarea id="m" rows="3"></textarea>
@@ -263,7 +293,7 @@ footer .fb{font:800 22px 'Playfair Display',serif;color:#fff}.fine{margin-top:34
 <div><h4>Involve</h4><a href="#path">Roadmap</a><a href="#join">Join Now</a><a href="#faq">FAQ</a></div>
 <div><h4>Follow</h4><a href="https://www.instagram.com/jayatusanskritammovement/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61596460326607" target="_blank" rel="noopener">Facebook</a><a href="https://x.com/JSM4bharat" target="_blank" rel="noopener">X (Twitter)</a></div>
 </div>
-<div class="fine">© 2026 Jayatu Sanskritam Movement, Kolkata, West Bengal. JSM is not yet a registered political party and is not officially affiliated with any political party or organisation.</div>
+<div class="fine">© 2026 Jayatu Sanskritam Movement, Kolkata, Paschimbanga. JSM is not yet a registered political party and is not officially affiliated with any political party or organisation.</div>
 </div></footer>
 
 <script>
