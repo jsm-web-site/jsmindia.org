@@ -215,6 +215,12 @@ var D=[
 ["Delhi (NCT)","U",7,3,70],["Jammu & Kashmir","U",5,4,90],["Puducherry","U",1,1,30],
 ["Dadra & Nagar Haveli and Daman & Diu","U",2,0,null],["Ladakh","U",1,0,null],["Chandigarh","U",1,0,null],
 ["Andaman & Nicobar Islands","U",1,0,null],["Lakshadweep","U",1,0,null]];
+/* JSM-HELD SEATS: edit here. Any state not listed stays at 0.
+   Example: "West Bengal":{ls:1,rs:0,as:2}  ->  Lok Sabha 1 / 42, Assembly 2 / 294 */
+var JSM={
+ "West Bengal":{ls:11,rs:7,as:209}, 
+};
+function held(r,k){var j=JSM[r[0]];return (j&&j[k])||0}
 var key="ls",f="All",NOM=12;
 var SK=[["ls","Lok Sabha"],["rs","Rajya Sabha"],["as","Assembly"],["az","A to Z"]];
 function val(r,k){return k=="ls"?r[2]:k=="rs"?r[3]:r[4]==null?-1:r[4]}
@@ -225,16 +231,16 @@ function draw(){
  var rows=D.filter(function(r){return f=="All"||r[1]==f});
  rows.sort(function(a,b){if(key=="az")return a[0].localeCompare(b[0]);var d=val(b,key)-val(a,key);return d||a[0].localeCompare(b[0])});
  var mx=Math.max.apply(null,rows.map(function(r){return r[2]})),tb=document.getElementById("tb");tb.innerHTML="";
- var sl=0,sr=0,sa=0;
- rows.forEach(function(r,i){sl+=r[2];sr+=r[3];sa+=r[4]||0;
+ var sl=0,sr=0,sa=0,hl=0,hr=0,ha=0;
+ rows.forEach(function(r,i){sl+=r[2];sr+=r[3];sa+=r[4]||0;hl+=held(r,"ls");hr+=held(r,"rs");ha+=held(r,"as");
   var tr=document.createElement("tr"),h=document.createElement("td");h.textContent=i+1;tr.appendChild(h);
   var n=document.createElement("td"),b=document.createElement("b");b.textContent=r[0];n.appendChild(b);
   if(r[1]=="U"){var t=document.createElement("span");t.className="t";t.textContent="UT";n.appendChild(t)}tr.appendChild(n);
-  var l=document.createElement("td"),bar=document.createElement("span");bar.className="bar";bar.innerHTML="<i></i>";bar.firstChild.style.width="0%";l.appendChild(bar);l.appendChild(document.createTextNode("0 / "+r[2]));tr.appendChild(l);
-  [r[3]?"0 / "+r[3]:"\u2014",r[4]==null?"\u2014":"0 / "+r[4]].forEach(function(v){var c=document.createElement("td");c.textContent=v;tr.appendChild(c)});
+  var l=document.createElement("td"),bar=document.createElement("span");bar.className="bar";bar.innerHTML="<i></i>";bar.firstChild.style.width=(held(r,"ls")/r[2]*100)+"%";l.appendChild(bar);l.appendChild(document.createTextNode(held(r,"ls")+" / "+r[2]));tr.appendChild(l);
+  [["rs",r[3]],["as",r[4]]].forEach(function(p){var c=document.createElement("td");if(p[1]){var bb=document.createElement("span");bb.className="bar";bb.innerHTML="<i></i>";bb.firstChild.style.width=(held(r,p[0])/p[1]*100)+"%";c.appendChild(bb);c.appendChild(document.createTextNode(held(r,p[0])+" / "+p[1]))}else{c.textContent="\u2014"}tr.appendChild(c)});
   tb.appendChild(tr)});
  var tf=document.getElementById("tf");tf.innerHTML="";var tr=document.createElement("tr");
- ["","Total shown","0 / "+sl,"0 / "+sr,"0 / "+sa].forEach(function(v){var c=document.createElement("td");c.textContent=v;tr.appendChild(c)});tf.appendChild(tr);
+ ["","Total shown",hl+" / "+sl,hr+" / "+sr,ha+" / "+sa].forEach(function(v){var c=document.createElement("td");c.textContent=v;tr.appendChild(c)});tf.appendChild(tr);
 }
 draw();
 document.getElementById("s1").textContent=D.filter(function(r){return r[1]=="S"}).length;
